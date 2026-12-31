@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ctx7proxy: Put your Context7 accounts behind one local endpoint</title>
+<meta name="description" content="For developers using Context7 through MCP or REST, ctx7proxy runs from the macOS menu bar or Windows system tray. Point clients at its local endpoint instead of configuring each with a Context7 account key. It selects healthy accounts round-robin and keeps MCP sessions with the account that started them.">
+<link rel="canonical" href="https://layatai.com/ctx7proxy">
+<meta property="og:title" content="ctx7proxy: Put your Context7 accounts behind one local endpoint">
+<meta property="og:description" content="For developers using Context7 through MCP or REST, ctx7proxy runs from the macOS menu bar or Windows system tray. Point clients at its local endpoint instead of configuring each with a Context7 account key. It selects healthy accounts round-robin and keeps MCP sessions with the account that started them.">
+<meta property="og:url" content="https://layatai.com/ctx7proxy">
+<meta property="og:image" content="https://layatai.github.io/ctx7proxy/">
+
+<style>
+:root{color-scheme:dark;--accent:#2dd4bf}
+*{box-sizing:border-box}
+body{margin:0;background:#09090b;color:#fafaf9;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main,footer{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+main{padding-top:4rem}
+.icon{display:block;width:72px;height:72px;border-radius:22%;margin-bottom:1.25rem}
+h1{font-size:1.125rem;font-weight:600;margin:0}
+.tagline{font-size:clamp(2rem,6vw,3.25rem);line-height:1.12;letter-spacing:-.025em;font-weight:600;max-width:18ch;margin:.5rem 0 1.25rem;text-wrap:balance}
+.body,dd{color:#a1a1aa}
+.body{max-width:62ch;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0 1rem}
+.btn{padding:.65rem 1.25rem;border-radius:.5rem;font-weight:600;font-size:.9375rem;text-decoration:none;color:#fafaf9;border:1px solid #3a3a44}
+.btn:hover{border-color:#a1a1aa}
+.primary{background:var(--accent);border-color:var(--accent);color:#09090b}
+.primary:hover{opacity:.9}
+:focus-visible{outline:2px solid #fafaf9;outline-offset:3px;border-radius:.25rem}
+.meta{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;list-style:none;padding:0;margin:0;font-size:.875rem;color:#8b8b95}
+pre{overflow-x:auto;background:#0e0e11;border:1px solid #26262e;border-radius:.5rem;padding:.75rem 1rem;font:.875rem/1.5 ui-monospace,Menlo,monospace}
+.shot{display:block;max-width:100%;height:auto;margin:3rem auto 0;border-radius:.75rem;border:1px solid #26262e}
+h2{font-size:1.5rem;letter-spacing:-.02em;margin:3.5rem 0 1.5rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.75rem 2.5rem;margin:0}
+dt{font-weight:600}
+dd{margin:.25rem 0 0;font-size:.9375rem}
+footer{margin-top:5rem;padding-bottom:3rem;font-size:.875rem;color:#8b8b95}
+footer a{color:#fafaf9}
+</style>
+</head>
+<body>
+<main>
+
+<h1>ctx7proxy</h1>
+<p class="tagline">Put your Context7 accounts behind one local endpoint</p>
+<p class="body">For developers using Context7 through MCP or REST, ctx7proxy runs from the macOS menu bar or Windows system tray. Point clients at its local endpoint instead of configuring each with a Context7 account key. It selects healthy accounts round-robin and keeps MCP sessions with the account that started them.</p>
+<div class="actions">
+<a class="btn primary" href="https://github.com/layatai/ctx7proxy/releases/latest">Download v0.1.0</a>
+<a class="btn" href="https://github.com/layatai/ctx7proxy">Source</a>
+</div>
+<ul class="meta"><li>macOS, Windows</li><li>v0.1.0</li><li>Free</li></ul>
+<pre><code>npm install --global ctx7proxy</code></pre>
+
+<h2>What it does</h2>
+<dl>
+<div><dt>MCP and REST access</dt><dd>Connect MCP clients to the local endpoint or send REST calls using their original paths.</dd></div>
+<div><dt>Account rotation</dt><dd>Healthy accounts are selected round-robin when a request needs an account.</dd></div>
+<div><dt>Automatic cooldown</dt><dd>Accounts that return 429 or upstream 5xx enter cooldown, with Retry-After honored when present.</dd></div>
+<div><dt>Session pinning</dt><dd>MCP session IDs stay with the account that created them.</dd></div>
+<div><dt>Protected account keys</dt><dd>Saved keys are encrypted with operating system secure storage and hidden from the settings window after saving.</dd></div>
+<div><dt>Optional client token</dt><dd>Require a bearer token from clients and replace it with the selected Context7 account key upstream.</dd></div>
+</dl>
+</main>
+<footer>Made by <a href="https://layatai.com">Layatai</a>, who also makes <a href="https://layatai.com/#products">other apps</a>.</footer>
+</body>
+</html>
