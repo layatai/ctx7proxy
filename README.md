@@ -11,7 +11,7 @@ npm install --global ctx7proxy
 ctx7proxy
 ```
 
-Open the tray icon, add one or more `ctx7sk-…` account keys, and copy the MCP endpoint. Keys are encrypted with the operating system's secure storage and never exposed to the settings window after saving.
+Open the tray icon, add one or more `ctx7sk-…` account keys, and copy the MCP endpoint. Keys are encrypted with the operating system's secure storage and never exposed to the settings window after saving. Accounts can be disabled without deleting their saved keys; disabled accounts are excluded from the proxy pool.
 
 Configure a Context7 MCP client to use `http://127.0.0.1:47837/mcp`. REST calls keep their original paths, for example:
 
@@ -59,7 +59,7 @@ Confirm the package name and contents before publishing:
 ```bash
 npm test
 npm pack --dry-run
-npm publish --access public
+pnpm run publish:npm
 ```
 
-Publishing requires an authenticated npm account with two-factor authentication or a granular automation token.
+The pnpm publishing task requires a clean, up-to-date `main` branch and an authenticated npm account with two-factor authentication or a granular automation token.

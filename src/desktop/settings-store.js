@@ -38,6 +38,7 @@ export class SettingsStore {
         accounts: (stored.accounts || []).map((account) => ({
           id: account.id,
           label: account.label,
+          enabled: account.enabled !== false,
           apiKey: this.#decrypt(account.secret)
         })),
         proxyApiKey: stored.proxySecret ? this.#decrypt(stored.proxySecret) : ''
@@ -59,6 +60,7 @@ export class SettingsStore {
         return {
           id: account.id || crypto.randomUUID(),
           label: String(account.label || 'Context7 account').trim().slice(0, 80),
+          enabled: account.enabled !== false,
           secret: this.#encrypt(apiKey)
         };
       }),
@@ -74,9 +76,10 @@ export class SettingsStore {
 
   static publicView(settings, runtime) {
     return {
-      accounts: settings.accounts.map(({ id, label, apiKey }) => ({
+      accounts: settings.accounts.map(({ id, label, enabled, apiKey }) => ({
         id,
         label,
+        enabled,
         maskedKey: `${apiKey.slice(0, 8)}••••${apiKey.slice(-4)}`
       })),
       port: settings.port,

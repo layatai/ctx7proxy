@@ -4,6 +4,7 @@ import { SettingsStore } from './settings-store.js';
 import { createSetupGuides } from './setup-config.js';
 import { createTrayIcon } from './tray-icon.js';
 import { configureLoginItem } from './login-item.js';
+import { enabledApiKeys, setAccountEnabled } from './account-state.js';
 import { startProxyServer } from '../proxy-server.js';
 
 let tray;
@@ -31,12 +32,15 @@ const stopProxy = async () => {
 
 const restartProxy = async () => {
   await stopProxy();
+  const apiKeys = enabledApiKeys(settings.accounts);
   if (settings.accounts.length === 0) {
     runtime = { state: 'stopped', message: 'Add an account to start the proxy' };
+  } else if (apiKeys.length === 0) {
+    runtime = { state: 'stopped', message: 'Enable an account to start the proxy' };
   } else {
     try {
       proxyServer = await startProxyServer({
-        apiKeys: settings.accounts.map(({ apiKey }) => apiKey),
+        apiKeys,
         host: settings.host,
         port: settings.port,
         proxyApiKey: settings.proxyApiKey || null,
@@ -84,10 +88,11 @@ const showWindow = () => {
 function refreshTrayMenu() {
   if (!tray) return;
   const running = runtime.state === 'running';
+  const enabledAccountCount = enabledApiKeys(settings.accounts).length;
   tray.setToolTip(`ctx7proxy — ${runtime.state}`);
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: running ? `Running on port ${settings.port}` : `Proxy ${runtime.state}`, enabled: false },
-    { label: `${settings.accounts.length} account${settings.accounts.length === 1 ? '' : 's'} in pool`, enabled: false },
+    { label: `${enabledAccountCount} of ${settings.accounts.length} accounts enabled`, enabled: false },
     { type: 'separator' },
     { label: 'Open Settings', click: showWindow },
     { label: 'Copy MCP URL', enabled: running, click: () => clipboard.writeText(`${runtime.message}/mcp`) },
@@ -117,7 +122,11 @@ const registerIpc = () => {
   });
   ipcMain.handle('accounts:add', async (_event, account) => saveAndRestart({
     ...settings,
-    accounts: [...settings.accounts, { label: account.label, apiKey: account.apiKey }]
+    accounts: [...settings.accounts, { label: account.label, apiKey: account.apiKey, enabled: true }]
+  }));
+  ipcMain.handle('accounts:set-enabled', async (_event, id, enabled) => saveAndRestart({
+    ...settings,
+    accounts: setAccountEnabled(settings.accounts, id, enabled)
   }));
   ipcMain.handle('accounts:remove', async (_event, id) => saveAndRestart({
     ...settings,

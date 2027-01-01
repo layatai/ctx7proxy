@@ -1,0 +1,2 @@
+# Dependencies remain managed by package-lock.json.
+verifyDepsBeforeRun: false

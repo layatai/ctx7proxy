@@ -46,7 +46,18 @@ const render = (nextState) => {
     key.textContent = account.maskedKey;
     details.append(label, key);
     const badge = document.createElement('code');
-    badge.textContent = 'READY';
+    badge.className = 'account-state';
+    badge.textContent = account.enabled ? 'READY' : 'DISABLED';
+    row.classList.toggle('disabled', !account.enabled);
+    const toggle = document.createElement('button');
+    toggle.className = 'account-toggle';
+    toggle.textContent = account.enabled ? 'Disable' : 'Enable';
+    toggle.addEventListener('click', async () => {
+      try {
+        render(await window.ctx7proxy.setAccountEnabled(account.id, !account.enabled));
+        notify(`Account ${account.enabled ? 'disabled' : 'enabled'}`);
+      } catch (error) { notify(error.message, true); }
+    });
     const remove = document.createElement('button');
     remove.className = 'remove';
     remove.textContent = 'Remove';
@@ -54,7 +65,7 @@ const render = (nextState) => {
       try { render(await window.ctx7proxy.removeAccount(account.id)); }
       catch (error) { notify(error.message, true); }
     });
-    row.append(details, badge, remove);
+    row.append(details, badge, toggle, remove);
     elements.accounts.append(row);
   }
 };
